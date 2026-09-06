@@ -15,8 +15,6 @@ namespace GradientHair
 
         }
 
-        static System.Random random = new System.Random();
-
         public bool enabled = false;
         public Color colorB;
         public string mask;
@@ -42,7 +40,7 @@ namespace GradientHair
                 if (pawn.gender == Gender.Male) chance = GradientHair.settings.chanceMale;
                 if (pawn.gender == Gender.Female) chance = GradientHair.settings.chanceFemale;
 
-                enabled = random.NextDouble() < chance;
+                enabled = Rand.Value < chance;
             }
             else
             {
@@ -72,14 +70,14 @@ namespace GradientHair
 
             for (int i = 0; i < 10; i++)
             {
-                float hueA = (float)random.NextDouble();
-                float hueB = (float)random.NextDouble();
+                float hueA = Rand.Value;
+                float hueB = Rand.Value;
                 float hueDiff = Math.Abs(hueA - hueB);
                 if (hueDiff > 0.5f) hueDiff = 0.5f - hueDiff;
                 if (hueDiff < 0.15f) continue;
 
-                colorA = Color.HSVToRGB(hueA, 0.5f + (float)random.NextDouble() * 0.5f, 0.5f + (float)random.NextDouble() * 0.5f);
-                colorB = Color.HSVToRGB(hueB, 0.5f + (float)random.NextDouble() * 0.5f, 0.5f + (float)random.NextDouble() * 0.5f);
+                colorA = Color.HSVToRGB(hueA, 0.5f + Rand.Value * 0.5f, 0.5f + Rand.Value * 0.5f);
+                colorB = Color.HSVToRGB(hueB, 0.5f + Rand.Value * 0.5f, 0.5f + Rand.Value * 0.5f);
 
                 float distance = (Math.Abs(colorA.r - colorB.r) + Math.Abs(colorA.g - colorB.g) + Math.Abs(colorA.b - colorB.b)) / 3;
                 if (distance < 0.15f) continue;
