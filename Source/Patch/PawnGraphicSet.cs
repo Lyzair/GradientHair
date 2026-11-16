@@ -21,7 +21,10 @@ namespace GradientHair.Patch
             GradientHairSettings settings = comp.Settings;
             if (!settings.enabled) return;
 
-            __result = Graphic_MultiMask.Get(pawn.story.hairDef.texPath, settings.mask, pawn.story.HairColor, settings.colorB);
+            string hairPath = pawn.story?.hairDef?.texPath;
+            if (string.IsNullOrEmpty(hairPath) || string.IsNullOrEmpty(settings.mask)) return;
+
+            __result = Graphic_MultiMask.Get(hairPath, settings.mask, pawn.story.HairColor, settings.colorB);
         }
     }
 }
